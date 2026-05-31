@@ -25,7 +25,7 @@ sistem-antrian/
 │ ├── display.js # Logika kalkulasi waktu & render layout monitor
 │ └── style.css # Desain webapp (SaaS-style UI)
 │
-├── admin.html # Halaman kendali untuk operator/kasir
+├── index.html # Halaman kendali untuk operator/kasir
 └── display.html # Tampilan monitor besar untuk ruang tunggu pelanggan
 ```
 
@@ -37,12 +37,12 @@ Sistem ini bekerja optimal menggunakan 1 Perangkat Utama (Laptop/PC Admin) denga
 
 1. Hubungkan PC/Laptop Admin ke monitor luar (TV Ruang Tunggu) menggunakan kabel HDMI.
 2. Atur pengaturan proyeksi layar di Sistem Operasi kamu (Windows/macOS) ke mode Extend (Perpanjang Layar / Bukan Duplicate).
-3. Buka file admin.html di browser utama, lalu letakkan jendela browser ini di layar laptop kamu (Sisi Operator).
-4. Buka file display.html di tab baru, lalu tarik tab tersebut ke layar TV luar. Tekan tombol F11 pada keyboard untuk mengaktifkan mode Fullscreen.
+3. Buka website di browser utama, lalu letakkan jendela browser ini di layar laptop kamu (Sisi Operator).
+4. Klik tombol `Buka Layar Monitor (Display)` untuk membuka tampilan display di tab baru, lalu tarik tab tersebut ke layar TV luar. Tekan tombol F11 pada keyboard untuk mengaktifkan mode Fullscreen.
 5. Sistem siap digunakan! Silakan operasikan nomor dari layar laptop kamu, maka tampilan di TV luar akan berubah secara otomatis dan instan tanpa perlu memuat ulang (refresh) halaman.
 
 Tips Multi-Loket dengan 1 Device:
-Jika kamu memiliki lebih dari 1 loket aktif namun hanya menggunakan 1 komputer admin, kamu cukup membuka dua jendela browser admin.html berukuran kecil secara berdampingan di layar laptopmu. Atur Jendela Admin 1 ke "Loket 1" dan Jendela Admin 2 ke "Loket 2". Keduanya akan saling bersinkronisasi ke layar TV yang sama secara bergantian saat dipanggil.
+Jika kamu memiliki lebih dari 1 loket aktif namun hanya menggunakan 1 komputer admin, kamu cukup membuka dua jendela browser `Pusat Kendali Antrian` berukuran kecil secara berdampingan di layar laptopmu. Atur Jendela Admin 1 ke "Loket 1" dan Jendela Admin 2 ke "Loket 2". Keduanya akan saling bersinkronisasi ke layar TV yang sama secara bergantian saat dipanggil.
 
 ---
 
