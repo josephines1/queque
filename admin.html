@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pusat Kendali Antrian</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <h1 class="header-title">Pusat Kendali Antrian</h1>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Konfigurasi Sistem</h3>
+          <div class="form-group">
+            <label>Waktu Tunggu Efektif per Orang (Menit):</label>
+            <input type="number" id="waktuTunggu" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Jumlah Loket / Kasir Tersedia:</label>
+            <input type="number" id="jumlahLoket" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Layout Tampilan Monitor:</label>
+            <select id="layoutSelect">
+              <option value="layout-full">Full Tampilan Antrian</option>
+              <option value="layout-side">
+                Side by Side (Antrian + Iklan)
+              </option>
+              <option value="layout-overlay">
+                Full Iklan (Overlay Layer Antrian)
+              </option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="simpanKonfigurasi()">
+            Simpan & Terapkan
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>Media Monitor</h3>
+          <div class="form-group">
+            <label>Upload Banner / Video Promosi:</label>
+            <input type="file" id="inputMedia" accept="image/*,video/*" />
+          </div>
+          <p
+            style="
+              font-size: 0.85rem;
+              color: var(--text-muted);
+              line-height: 1.4;
+            "
+          >
+            File media diolah secara lokal langsung di sisi browser internet
+            anda tanpa memerlukan database cloud.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Manajemen Pemanggilan</h3>
+
+        <div class="admin-display-box">
+          <div class="counter-box">
+            <span>Antrian Terakhir Dicetak</span>
+            <strong id="txtNomorTerakhir">0</strong>
+          </div>
+          <div class="counter-box">
+            <span>Sedang Diproses</span>
+            <strong id="txtNomorSekarang" style="color: var(--accent)"
+              >0</strong
+            >
+          </div>
+          <div class="counter-box">
+            <span>Posisi Loket</span>
+            <strong id="txtLoketSekarang" style="color: white">-</strong>
+          </div>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 1fr 2fr">
+          <div class="form-group">
+            <label>Pilih Loket Pemanggil:</label>
+            <select id="loketPanggil"></select>
+          </div>
+          <div
+            class="form-group"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-end;
+            "
+          >
+            <button
+              class="btn btn-primary"
+              onclick="panggilAntrian()"
+              style="background-color: var(--accent)"
+            >
+              Panggil Antrian Berikutnya
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 15px">
+          <button class="btn btn-success-outline" onclick="cetakAntrianBaru()">
+            Cetak Tiket Baru (+1 Pelanggan Masuk)
+          </button>
+          <button class="btn btn-danger-outline" onclick="resetSistem()">
+            Reset Semua Data Antrian
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/admin.js"></script>
+  </body>
+</html>

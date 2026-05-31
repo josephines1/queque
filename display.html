@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitor Antrian Utama</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <div id="mainWrapper" class="wrapper layout-full">
+      <div class="queue-section">
+        <div class="badge">NOMOR ANTRIAN SEKARANG</div>
+        <div class="queue-number" id="lblNomor">0</div>
+        <div class="loket-call" id="lblLoket">-</div>
+
+        <div class="display-info-grid">
+          <div class="info-card">
+            <p>Total Antrian Tiket</p>
+            <div id="lblTerakhir">0</div>
+          </div>
+          <div class="info-card">
+            <p>Sisa Waktu Tunggu</p>
+            <div id="lblEstimasi" style="color: #f59e0b">0 Menit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-section" id="adContainer">
+        <div style="color: var(--text-muted); font-size: 1.2rem">
+          Menunggu Media Promosi Diunggah...
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/display.js"></script>
+  </body>
+</html>
