@@ -45,6 +45,7 @@
               <option value="layout-overlay">
                 Full Ad (Overlay Queue Layer)
               </option>
+              <option value="layout-grid">Grid Layout (4 Cells)</option>
             </select>
           </div>
           <button class="btn btn-primary" onclick="saveConfiguration()">
@@ -52,10 +53,73 @@
           </button>
         </div>
 
-        <div class="card">
-          <h3>Monitor Media</h3>
+        <div class="card hidden" id="gridPlacementCard">
+          <h3>Grid Placement</h3>
+          <div class="grid-placement" id="gridPlacement">
+            <button type="button" class="grid-box selected" data-index="0">
+              <strong>1</strong>
+              <span>Top Left</span>
+              <small class="grid-type">Queue</small>
+            </button>
+            <button type="button" class="grid-box" data-index="1">
+              <strong>2</strong>
+              <span>Top Right</span>
+              <small class="grid-type">Ad</small>
+            </button>
+            <button type="button" class="grid-box" data-index="2">
+              <strong>3</strong>
+              <span>Bottom Left</span>
+              <small class="grid-type">Ad</small>
+            </button>
+            <button type="button" class="grid-box" data-index="3">
+              <strong>4</strong>
+              <span>Bottom Right</span>
+              <small class="grid-type">Ad</small>
+            </button>
+          </div>
+          <div class="form-group" style="margin-top: 20px">
+            <label>Assign content to selected grid:</label>
+            <select id="gridAssignmentSelect">
+              <option value="queue">Queue</option>
+              <option value="ad">Advertisement</option>
+            </select>
+          </div>
           <div class="form-group">
-            <label>Upload Banner / Promotional Video:</label>
+            <label>Advertisement mode for selected grid:</label>
+            <select id="gridAdModeSelect">
+              <option value="shared">Use Shared Ad</option>
+              <option value="custom">Use Custom Grid Ad</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="applyGridAssignment()">
+            Apply Grid Content
+          </button>
+          <p
+            id="gridInfo"
+            style="
+              font-size: 0.9rem;
+              color: var(--text-muted);
+              margin-top: 12px;
+            "
+          >
+            Select a grid cell to assign Queue or Advertisement freely.
+          </p>
+          <p
+            id="gridAdInfo"
+            style="
+              font-size: 0.9rem;
+              color: var(--text-muted);
+              margin-top: 12px;
+            "
+          >
+            Selected grid has no advertisement uploaded yet.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Selected Grid Media</h3>
+          <div class="form-group">
+            <label>Upload Banner / Promotional Video for selected grid:</label>
             <input type="file" id="inputMedia" accept="image/*,video/*" />
           </div>
           <p
@@ -65,8 +129,8 @@
               line-height: 1.4;
             "
           >
-            Media files are processed locally in your browser without any cloud
-            database.
+            The selected grid must be set to Advertisement before uploading
+            media.
           </p>
         </div>
       </div>
