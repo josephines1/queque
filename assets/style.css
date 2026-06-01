@@ -190,7 +190,7 @@ select:focus {
   text-shadow: 0 0 40px var(--primary-glow);
   margin: 10px 0;
 }
-.loket-call {
+.counter-call {
   font-size: 2.5rem;
   font-weight: 700;
   color: var(--accent);

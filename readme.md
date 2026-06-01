@@ -1,62 +1,62 @@
-# 🎫 Sistem Antrian Monitor Real-Time (Client-Side)
+# 🎫 Real-Time Queue Monitoring System (Client-Side)
 
-Aplikasi sistem antrian berbasis web modern, ringan, dan responsif yang dibuat menggunakan HTML5, CSS3, dan JavaScript Vanilla. Sistem ini dirancang khusus untuk berjalan secara real-time pada satu perangkat utama tanpa memerlukan koneksi internet, server backend, ataupun database eksternal.
+A modern, lightweight, responsive web-based queue system built with HTML5, CSS3, and Vanilla JavaScript. This system is designed to run in real time on a single device without internet, a backend server, or an external database.
 
-## ✨ Fitur Utama
+## ✨ Key Features
 
-- Real-Time Synchronization: Sinkronisasi instan antara Halaman Kontrol dan Layar Monitor Utama menggunakan Storage Event Listener bawaan browser.
-- Logika Perkiraan Waktu Akurat: Menggunakan algoritma Round-Robin Parallel Slot untuk menghitung estimasi waktu tunggu secara logis berdasarkan jumlah loket aktif dan sisa antrian di lapangan.
-- Multi-Layout Monitor:
-  1. Full Antrian: Fokus penuh pada pemanggilan nomor antrian.
-  2. Side-by-Side: Tampilan informasi antrian bersandingan dengan media promosi/iklan.
-  3. Full Iklan Overlay: Media iklan memenuhi layar dengan informasi antrian yang melayang di pojok kanan bawah.
-- Media Upload: Operator dapat mengunggah gambar atau video promosi secara langsung dari halaman kontrol untuk ditampilkan pada monitor ruang tunggu.
-- Desain Modern & Profesional: Tampilan berbasis Dark-Mode dengan sentuhan Glassmorphism yang bersih, kontras tinggi, dan mudah dibaca dari jarak jauh.
+- Real-Time Synchronization: Instant sync between the Control Panel and Main Display using the browser's built-in Storage Event Listener.
+- Accurate Wait Time Logic: Uses a Round-Robin Parallel Slot algorithm to calculate realistic estimated wait time based on active counters and remaining queue.
+- Multi-Layout Display:
+  1. Full Queue: Full focus on queue number calls.
+  2. Side-by-Side: Queue details beside promotional media.
+  3. Full Overlay Ad: Promotional media fills the screen with queue details floating in the lower-right.
+- Media Upload: Operators can upload promotional images or videos directly from the control panel to the waiting area display.
+- Modern Professional Design: Dark mode layout with glassmorphism styling, high contrast, and easy readability from a distance.
 
 ---
 
-## 📂 Struktur Berkas
+## 📂 File Structure
 
 ```
-sistem-antrian/
+queue-system/
 │
 ├── assets/
-│ ├── admin.js # Logika kendali antrian & upload media
-│ ├── display.js # Logika kalkulasi waktu & render layout monitor
-│ └── style.css # Desain webapp (SaaS-style UI)
+│ ├── admin.js # queue control logic & media upload
+│ ├── display.js # wait time calculation & monitor rendering
+│ └── style.css # web app styling
 │
-├── index.html # Halaman kendali untuk operator/kasir
-└── display.html # Tampilan monitor besar untuk ruang tunggu pelanggan
+├── index.html # operator / cashier control panel
+└── display.html # waiting area queue display
 ```
 
 ---
 
-## ⚙️ Cara Menjalankan & Setup di Lokasi (1 Device + HDMI)
+## ⚙️ Setup & Run (Single Device + HDMI)
 
-Sistem ini bekerja optimal menggunakan 1 Perangkat Utama (Laptop/PC Admin) dengan memanfaatkan fitur Extend Display via kabel HDMI/VGA ke TV atau Monitor Ruang Tunggu.
+This system works best with one main device (admin laptop/PC) using Extend Display via HDMI/VGA to a TV or waiting room monitor.
 
-1. Hubungkan PC/Laptop Admin ke monitor luar (TV Ruang Tunggu) menggunakan kabel HDMI.
-2. Atur pengaturan proyeksi layar di Sistem Operasi kamu (Windows/macOS) ke mode Extend (Perpanjang Layar / Bukan Duplicate).
-3. Buka website di browser utama, lalu letakkan jendela browser ini di layar laptop kamu (Sisi Operator).
-4. Klik tombol `Buka Layar Monitor (Display)` untuk membuka tampilan display di tab baru, lalu tarik tab tersebut ke layar TV luar. Tekan tombol F11 pada keyboard untuk mengaktifkan mode Fullscreen.
-5. Sistem siap digunakan! Silakan operasikan nomor dari layar laptop kamu, maka tampilan di TV luar akan berubah secara otomatis dan instan tanpa perlu memuat ulang (refresh) halaman.
+1. Connect the admin laptop/PC to the external monitor using HDMI.
+2. Set your OS display mode to Extend (not Duplicate).
+3. Open the app in your primary browser and keep that window on the laptop screen.
+4. Click the `Open Display Screen` button to open the display in a new tab, then move that tab to the external monitor. Press F11 to enable fullscreen.
+5. The system is ready to use! Operate queue numbers from the laptop, and the external display updates instantly without page refresh.
 
-Tips Multi-Loket dengan 1 Device:
-Jika kamu memiliki lebih dari 1 loket aktif namun hanya menggunakan 1 komputer admin, kamu cukup membuka dua jendela browser `Pusat Kendali Antrian` berukuran kecil secara berdampingan di layar laptopmu. Atur Jendela Admin 1 ke "Loket 1" dan Jendela Admin 2 ke "Loket 2". Keduanya akan saling bersinkronisasi ke layar TV yang sama secara bergantian saat dipanggil.
+Multi-Counter Tip with One Device:
+If you have more than one active counter but only one admin computer, open two small browser windows of the queue control panel side by side. Set Admin Window 1 to "Counter 1" and Admin Window 2 to "Counter 2." Both will sync to the same external display as numbers are called.
 
 ---
 
-## 🧠 Algoritma Estimasi Waktu (Paralel Slot)
+## 🧠 Estimated Wait Time Algorithm (Parallel Slot)
 
-Aplikasi ini menggunakan algoritma pembulatan siklus paralel untuk memastikan estimasi waktu tunggu tetap logis ketika ada beberapa loket yang melayani sekaligus:
+This app uses a parallel-round robin estimation algorithm to keep wait time predictions logical when multiple counters serve customers simultaneously:
 
-Rumus:
+Formula:
 
 ```
-Estimasi Waktu = Ceil((Nomor Terakhir - Nomor Sekarang) / Jumlah Loket) * Waktu Pelayanan
+Estimated Time = Ceil((Last Number - Current Number) / Active Counters) * Service Time
 ```
 
-Contoh Kasus: Jika terdapat 2 loket aktif dengan durasi pelayanan 6 menit per orang:
+Example: With 2 active counters and 6 minutes per person:
 
-- Saat nomor yang sedang dipanggil adalah 2 dan nomor tiket terakhir tercetak adalah 3 (sisa 1 antrian belum dipanggil), maka nomor 3 akan mendapatkan estimasi waktu tunggu 6 menit (menunggu salah satu dari dua loket aktif tersebut mengosongkan slotnya).
-- Jika loket belum memanggil satu pun pelanggan (Nomor Sekarang = 0), waktu tunggu akan otomatis dihitung penuh dari total tiket yang sudah tercetak sebagai estimasi awal sebelum loket dibuka secara efektif.
+- If the current called number is 2 and the last issued ticket is 3 (1 remaining), ticket 3 will show a 6-minute wait estimate.
+- If no ticket has been called yet (Current Number = 0), the wait estimate starts from the total issued tickets as the initial projected wait time before counters open.

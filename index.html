@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pusat Kendali Antrian</title>
+    <title>Queue Control Panel</title>
     <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
     <div class="admin-container">
-      <h1 class="header-title">Pusat Kendali Antrian</h1>
+      <h1 class="header-title">Queue Control Panel</h1>
 
       <div style="margin-bottom: 20px">
         <a
@@ -22,42 +22,40 @@
             display: inline-flex;
           "
         >
-          🖥️ Buka Layar Monitor (Display)
+          🖥️ Open Display Screen
         </a>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Konfigurasi Sistem</h3>
+          <h3>System Configuration</h3>
           <div class="form-group">
-            <label>Waktu Tunggu Efektif per Orang (Menit):</label>
-            <input type="number" id="waktuTunggu" min="1" />
+            <label>Effective Wait Time per Person (Minutes):</label>
+            <input type="number" id="waitTime" min="1" />
           </div>
           <div class="form-group">
-            <label>Jumlah Loket / Kasir Tersedia:</label>
-            <input type="number" id="jumlahLoket" min="1" />
+            <label>Available Counters / Cashiers:</label>
+            <input type="number" id="counterCount" min="1" />
           </div>
           <div class="form-group">
-            <label>Layout Tampilan Monitor:</label>
+            <label>Monitor Display Layout:</label>
             <select id="layoutSelect">
-              <option value="layout-full">Full Tampilan Antrian</option>
-              <option value="layout-side">
-                Side by Side (Antrian + Iklan)
-              </option>
+              <option value="layout-full">Full Queue Display</option>
+              <option value="layout-side">Side by Side (Queue + Ad)</option>
               <option value="layout-overlay">
-                Full Iklan (Overlay Layer Antrian)
+                Full Ad (Overlay Queue Layer)
               </option>
             </select>
           </div>
-          <button class="btn btn-primary" onclick="simpanKonfigurasi()">
-            Simpan & Terapkan
+          <button class="btn btn-primary" onclick="saveConfiguration()">
+            Save & Apply
           </button>
         </div>
 
         <div class="card">
-          <h3>Media Monitor</h3>
+          <h3>Monitor Media</h3>
           <div class="form-group">
-            <label>Upload Banner / Video Promosi:</label>
+            <label>Upload Banner / Promotional Video:</label>
             <input type="file" id="inputMedia" accept="image/*,video/*" />
           </div>
           <p
@@ -67,36 +65,36 @@
               line-height: 1.4;
             "
           >
-            File media diolah secara lokal langsung di sisi browser internet
-            anda tanpa memerlukan database cloud.
+            Media files are processed locally in your browser without any cloud
+            database.
           </p>
         </div>
       </div>
 
       <div class="card">
-        <h3>Manajemen Pemanggilan</h3>
+        <h3>Queue Management</h3>
 
         <div class="admin-display-box">
           <div class="counter-box">
-            <span>Antrian Terakhir Dicetak</span>
-            <strong id="txtNomorTerakhir">0</strong>
+            <span>Last Ticket Issued</span>
+            <strong id="txtLastNumber">0</strong>
           </div>
           <div class="counter-box">
-            <span>Sedang Diproses</span>
-            <strong id="txtNomorSekarang" style="color: var(--accent)"
+            <span>Now Serving</span>
+            <strong id="txtCurrentNumber" style="color: var(--accent)"
               >0</strong
             >
           </div>
           <div class="counter-box">
-            <span>Posisi Loket</span>
-            <strong id="txtLoketSekarang" style="color: white">-</strong>
+            <span>Counter</span>
+            <strong id="txtCurrentCounter" style="color: white">-</strong>
           </div>
         </div>
 
         <div class="grid-2" style="grid-template-columns: 1fr 2fr">
           <div class="form-group">
-            <label>Pilih Loket Pemanggil:</label>
-            <select id="loketPanggil"></select>
+            <label>Select Calling Counter:</label>
+            <select id="counterSelect"></select>
           </div>
           <div
             class="form-group"
@@ -108,20 +106,20 @@
           >
             <button
               class="btn btn-primary"
-              onclick="panggilAntrian()"
+              onclick="callNextQueue()"
               style="background-color: var(--accent)"
             >
-              Panggil Antrian Berikutnya
+              Call Next Queue Number
             </button>
           </div>
         </div>
 
         <div class="grid-2" style="margin-top: 15px">
-          <button class="btn btn-success-outline" onclick="cetakAntrianBaru()">
-            Cetak Tiket Baru (+1 Pelanggan Masuk)
+          <button class="btn btn-success-outline" onclick="issueNewTicket()">
+            Print New Ticket (+1 Customer)
           </button>
-          <button class="btn btn-danger-outline" onclick="resetSistem()">
-            Reset Semua Data Antrian
+          <button class="btn btn-danger-outline" onclick="resetSystem()">
+            Reset All Queue Data
           </button>
         </div>
       </div>
